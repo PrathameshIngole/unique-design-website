@@ -6,6 +6,10 @@
       ".firebaserc",
       ".gitignore",
       "README.md",
+      ".git/**",
+      "**/.git/**",
+      ".firebase/**",
+      "**/.firebase/**",
       "**/.*",
       "**/node_modules/**"
     ],
