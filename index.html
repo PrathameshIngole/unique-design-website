@@ -1,0 +1,3430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unique Design | Interior Design &bull; Space Planning &bull; Turnkey Execution &mdash; Pune</title>
+  <meta name="description" content="Unique Design — Interior Design, Space Planning & Turnkey Execution in Pune, Maharashtra (Magarpatta City, Kalyani Nagar, Kharadi, Bibwewadi, Bavdhan, Amanora City)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-forest: #243028;
+      --bg-forest-deep: #19221c;
+      --bg-forest-card: #2c3a30;
+      --bg-cream: #f4f2ed;
+      --bg-sand: #eae6de;
+      --bg-white: #ffffff;
+      --gold: #c6a473;
+      --gold-light: #dec193;
+      --gold-dark: #937345;
+      --ink-dark: #1c221e;
+      --ink-muted: #565d57;
+      --ink-light: #f4f2ed;
+      --ink-light-muted: rgba(244, 242, 237, 0.76);
+      --border-dark: rgba(198, 164, 115, 0.25);
+      --border-light: rgba(28, 34, 30, 0.11);
+      --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-card: 0 18px 42px -18px rgba(25, 34, 28, 0.18);
+      --shadow-hover: 0 28px 60px -16px rgba(25, 34, 28, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+
+    .mono {
+      font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 1000;
+      pointer-events: none;
+      transition: transform 0.08s linear;
+    }
+
+    /* Preloader Curtain */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-forest-deep);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--ink-light);
+      transition: opacity 0.65s var(--ease-expo), visibility 0.65s var(--ease-expo), transform 0.8s var(--ease-expo);
+    }
+
+    .preloader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-24px);
+      pointer-events: none;
+    }
+
+    .preloader-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      overflow: hidden;
+    }
+
+    .preloader-mark span {
+      display: inline-block;
+      animation: riseUp 0.7s var(--ease-expo) forwards;
+    }
+
+    .preloader-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-light-muted);
+      text-align: center;
+      padding-inline: 1rem;
+    }
+
+    .preloader-line {
+      width: 160px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .preloader-line::after {
+      content: '';
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      transform: translateX(-100%);
+      animation: loadSweep 0.85s var(--ease-expo) forwards;
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes loadSweep {
+      to { transform: translateX(0); }
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 1.15rem clamp(1.25rem, 4vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.4s var(--ease-smooth), backdrop-filter 0.4s var(--ease-smooth), padding 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(25, 34, 28, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 0.82rem clamp(1.25rem, 4vw, 4rem);
+      border-bottom-color: var(--border-dark);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--ink-light);
+    }
+
+    .brand-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 164, 115, 0.55);
+      background: rgba(198, 164, 115, 0.12);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      transition: transform 0.35s var(--ease-expo), background-color 0.35s;
+    }
+
+    .brand:hover .brand-monogram {
+      transform: rotate(-4deg) scale(1.05);
+      background: rgba(198, 164, 115, 0.24);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .brand-name span {
+      color: var(--gold-light);
+    }
+
+    .brand-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 237, 0.68);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.1rem, 2.2vw, 2.2rem);
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 237, 0.84);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.25s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--gold-light);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease-expo);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold-light);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-cta {
+      padding: 0.56rem 1.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #161d18;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: transform 0.3s var(--ease-expo), box-shadow 0.3s var(--ease-expo);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(198, 164, 115, 0.35);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 34, 28, 0.98);
+      backdrop-filter: blur(18px);
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-16px);
+      transition: all 0.4s var(--ease-expo);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem;
+      color: var(--ink-light);
+      letter-spacing: 0.04em;
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--gold-light);
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.4rem;
+      right: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 1.5rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Shared Containers & Typography */
+    .container {
+      width: min(1320px, 100% - clamp(2rem, 6vw, 5rem));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: clamp(3.5rem, 8vw, 7.2rem) 0;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 1rem;
+    }
+
+    .dark-section .section-kicker {
+      color: var(--gold-light);
+    }
+
+    .section-kicker::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section-title {
+      font-size: clamp(2.05rem, 4.4vw, 3.55rem);
+      margin-bottom: 1.15rem;
+    }
+
+    .section-lead {
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .dark-section {
+      background: var(--bg-forest-deep);
+      color: var(--ink-light);
+    }
+
+    .dark-section .section-lead {
+      color: var(--ink-light-muted);
+    }
+
+    /* Reveal Animations */
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s var(--ease-expo), transform 0.85s var(--ease-expo);
+      will-change: opacity, transform;
+    }
+
+    .js-ready [data-reveal="left"] {
+      transform: translateX(-34px);
+    }
+
+    .js-ready [data-reveal="right"] {
+      transform: translateX(34px);
+    }
+
+    .js-ready [data-reveal="scale"] {
+      transform: scale(0.95) translateY(20px);
+    }
+
+    .js-ready [data-reveal].revealed {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* HERO SECTION (Matching PDF Cover's Forest Sage & Architectural Vertical Lines) */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding: 7.5rem 0 clamp(3.5rem, 6vw, 5.5rem);
+      background: var(--bg-forest);
+      color: var(--ink-light);
+      overflow: hidden;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.5s var(--ease-smooth), transform 9s linear;
+      will-change: opacity, transform;
+    }
+
+    .hero-slide.active {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 78% 24%, rgba(198, 164, 115, 0.14), transparent 48%),
+        linear-gradient(180deg, rgba(25, 34, 28, 0.72) 0%, rgba(36, 48, 40, 0.56) 46%, rgba(25, 34, 28, 0.94) 100%),
+        linear-gradient(90deg, rgba(25, 34, 28, 0.88) 0%, rgba(36, 48, 40, 0.58) 55%, rgba(25, 34, 28, 0.34) 100%);
+    }
+
+    /* Vertical architectural hairlines echoing Page 1 of PDF */
+    .hero-vertical-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: linear-gradient(90deg, transparent 98px, rgba(244, 242, 237, 0.08) 99px, transparent 100px);
+      background-size: 100px 100%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 3rem;
+      align-items: flex-end;
+    }
+
+    .hero-inner > *,
+    .about-grid > *,
+    .lighting-layout > *,
+    .contact-layout > * {
+      min-width: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: 100%;
+      padding: 0.46rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 164, 115, 0.42);
+      background: rgba(25, 34, 28, 0.65);
+      backdrop-filter: blur(8px);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+      animation: heroFadeUp 0.9s var(--ease-expo) 0.15s both;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--gold-light);
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.35); }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5.8vw, 5.3rem);
+      font-weight: 600;
+      line-height: 1.04;
+      color: #fff;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .line-inner {
+      display: block;
+      animation: lineSlideUp 1s var(--ease-expo) both;
+    }
+
+    .hero-title .line:nth-child(1) .line-inner { animation-delay: 0.2s; }
+    .hero-title .line:nth-child(2) .line-inner { animation-delay: 0.34s; }
+    .hero-title .line:nth-child(3) .line-inner { animation-delay: 0.48s; }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    @keyframes lineSlideUp {
+      from { opacity: 0; transform: translateY(105%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.35vw, 1.18rem);
+      color: rgba(244, 242, 237, 0.88);
+      max-width: 56ch;
+      margin-bottom: 2.2rem;
+      animation: heroFadeUp 0.9s var(--ease-expo) 0.58s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      animation: heroFadeUp 0.9s var(--ease-expo) 0.72s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.96rem 1.85rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #161d18;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(198, 164, 115, 0.34);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.96rem 1.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 242, 237, 0.36);
+      background: rgba(25, 34, 28, 0.52);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.35s var(--ease-expo);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    .hero-panel {
+      background: rgba(25, 34, 28, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      min-width: 0;
+      max-width: 100%;
+      animation: heroFadeUp 1s var(--ease-expo) 0.78s both;
+    }
+
+    .hero-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-panel-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .hero-panel-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .hero-panel-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .hero-stat-lbl {
+      font-size: 0.75rem;
+      color: var(--ink-light-muted);
+      margin-top: 0.25rem;
+    }
+
+    .hero-slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-slide-caption {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(244, 242, 237, 0.78);
+      min-width: 0;
+      flex: 1 1 160px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hero-dot {
+      width: 22px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: background-color 0.35s, width 0.35s var(--ease-expo);
+    }
+
+    .hero-dot.active {
+      background: var(--gold-light);
+      width: 34px;
+    }
+
+    /* Animated Marquee Ribbon */
+    .marquee-wrap {
+      background: var(--bg-forest);
+      color: var(--gold-light);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 0.95rem 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      padding-right: 2.2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-sep {
+      color: rgba(198, 164, 115, 0.5);
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ABOUT & PHILOSOPHY SECTION */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .about-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      background: var(--bg-sand);
+    }
+
+    .about-frame.tall {
+      aspect-ratio: 3 / 4;
+    }
+
+    .about-frame.wide {
+      aspect-ratio: 4 / 3;
+      margin-top: 3.5rem;
+    }
+
+    .about-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-expo);
+    }
+
+    .about-frame:hover img {
+      transform: scale(1.06);
+    }
+
+    .about-floating-card {
+      position: absolute;
+      left: 50%;
+      bottom: -1.4rem;
+      transform: translateX(-50%);
+      background: var(--bg-forest);
+      color: var(--ink-light);
+      padding: 1.05rem 1.45rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 22px 44px rgba(25, 34, 28, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      white-space: nowrap;
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-6px); }
+    }
+
+    .about-floating-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(198, 164, 115, 0.16);
+      border: 1px solid rgba(198, 164, 115, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .philosophy-quote {
+      margin: 1.75rem 0;
+      padding: 1.35rem 1.6rem;
+      background: var(--bg-white);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      box-shadow: 0 10px 26px rgba(25, 34, 28, 0.05);
+    }
+
+    .philosophy-quote blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      color: var(--bg-forest-deep);
+      line-height: 1.24;
+    }
+
+    .deliver-card {
+      margin-top: 1.4rem;
+      padding: 1.4rem 1.6rem;
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .deliver-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.85rem;
+    }
+
+    .deliver-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .deliver-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+      color: var(--ink-dark);
+    }
+
+    .deliver-list li::before {
+      content: '\2713';
+      color: var(--gold-dark);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* SERVICES SECTION (All 8 exact services from Page 3) */
+    .services-section {
+      background: var(--bg-sand);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .service-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.85rem 1.55rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-expo), box-shadow 0.45s var(--ease-expo), border-color 0.45s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-expo);
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-card);
+      border-color: rgba(198, 164, 115, 0.55);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--gold-dark);
+      margin-bottom: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-cream);
+      display: grid;
+      place-items: center;
+      color: var(--bg-forest);
+      transition: background-color 0.35s, color 0.35s, transform 0.4s var(--ease-expo);
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--bg-forest);
+      color: var(--gold-light);
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .service-card h3 {
+      font-size: 1.38rem;
+      margin-bottom: 0.55rem;
+      color: var(--ink-dark);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .commitment-banner {
+      margin-top: 2rem;
+      padding: 1.6rem 1.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-forest);
+      color: var(--ink-light);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .commitment-banner span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .commitment-banner p {
+      font-size: 0.96rem;
+      color: var(--ink-light-muted);
+      max-width: 82ch;
+    }
+
+    /* DAY-TO-NIGHT LIGHTING STUDY */
+    .lighting-section {
+      background: var(--bg-forest-deep);
+      color: var(--ink-light);
+      overflow: hidden;
+    }
+
+    .lighting-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .lighting-stage {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      background: #101612;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .lighting-viewport {
+      position: relative;
+      aspect-ratio: 1293 / 696;
+      overflow: hidden;
+      background: #0d130f;
+    }
+
+    .lighting-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.85s var(--ease-smooth), transform 1.2s var(--ease-expo);
+      pointer-events: none;
+    }
+
+    .lighting-layer.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .lighting-hud {
+      position: absolute;
+      left: 1.15rem;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(25, 34, 28, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 3;
+    }
+
+    .lighting-hud-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+
+    .lighting-hud-spec {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+    }
+
+    .lighting-autoplay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 164, 115, 0.52);
+      background: rgba(198, 164, 115, 0.16);
+      color: var(--gold-light);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: background-color 0.25s, transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .lighting-autoplay-btn:hover {
+      background: rgba(198, 164, 115, 0.32);
+      transform: scale(1.03);
+    }
+
+    .lighting-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .lighting-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      padding: 0.92rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.35s var(--ease-expo);
+    }
+
+    .lighting-step:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(198, 164, 115, 0.45);
+      transform: translateX(4px);
+    }
+
+    .lighting-step.active {
+      background: linear-gradient(90deg, rgba(198, 164, 115, 0.22), rgba(198, 164, 115, 0.06));
+      border-color: var(--gold);
+      transform: translateX(6px);
+    }
+
+    .lighting-step-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .lighting-step-desc {
+      font-size: 0.8rem;
+      color: var(--ink-light-muted);
+      margin-top: 2px;
+    }
+
+    .lighting-step-temp {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      padding: 0.26rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 164, 115, 0.38);
+      white-space: nowrap;
+    }
+
+    .lighting-slider-wrap {
+      margin-top: 0.45rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .lighting-slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-light-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .lighting-range {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* PORTFOLIO / DESIGN GALLERY */
+    .portfolio-section {
+      background: var(--bg-cream);
+    }
+
+    .portfolio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .portfolio-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: var(--bg-forest);
+      color: var(--gold-light);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .filter-btn {
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-white);
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      transition: all 0.32s var(--ease-expo);
+    }
+
+    .filter-btn .count {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      opacity: 0.72;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink-dark);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: var(--bg-forest);
+      color: var(--gold-light);
+      border-color: var(--bg-forest);
+      box-shadow: 0 10px 24px rgba(25, 34, 28, 0.16);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.5s var(--ease-expo), box-shadow 0.5s var(--ease-expo), opacity 0.45s var(--ease-expo);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+
+    .gallery-card.is-hidden {
+      display: none;
+    }
+
+    .gallery-card.is-filtering-in {
+      animation: cardEnter 0.55s var(--ease-expo) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .gallery-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(198, 164, 115, 0.55);
+    }
+
+    .gallery-thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1b241e;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.85s var(--ease-expo), filter 0.5s var(--ease-smooth);
+    }
+
+    .gallery-card:hover .gallery-thumb {
+      transform: scale(1.07);
+    }
+
+    .gallery-sheen {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(222, 193, 147, 0.22), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      pointer-events: none;
+    }
+
+    .gallery-card:hover .gallery-sheen {
+      opacity: 1;
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(25, 34, 28, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(198, 164, 115, 0.34);
+    }
+
+    .gallery-zoom-chip {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(25, 34, 28, 0.82);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(8px) scale(0.9);
+      transition: all 0.35s var(--ease-expo);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .gallery-card:hover .gallery-zoom-chip {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .gallery-meta {
+      padding: 1.05rem 1.2rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .gallery-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      line-height: 1.18;
+    }
+
+    .gallery-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    .gallery-index {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold-dark);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+
+    /* OUR APPROACH / PROCESS SECTION */
+    .process-section {
+      background: var(--bg-forest);
+      color: var(--ink-light);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .process-step {
+      padding: 1.85rem 1.55rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      transition: transform 0.4s var(--ease-expo), border-color 0.4s, background-color 0.4s;
+    }
+
+    .process-step:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      background: rgba(198, 164, 115, 0.08);
+    }
+
+    .process-step-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .process-step h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .process-step p {
+      font-size: 0.92rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* PUNE PRESENCE RIBBON */
+    .presence-section {
+      background: var(--bg-sand);
+      padding: clamp(3.2rem, 6vw, 5.2rem) 0;
+    }
+
+    .presence-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .location-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .location-chip {
+      padding: 1.05rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--bg-forest-deep);
+      box-shadow: 0 8px 20px rgba(25, 34, 28, 0.04);
+      transition: transform 0.35s var(--ease-expo), border-color 0.35s, background-color 0.35s, color 0.35s;
+    }
+
+    .location-chip:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      background: var(--bg-forest);
+      color: #fff;
+    }
+
+    .location-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      background: var(--bg-cream);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      padding: 1.1rem 1.3rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.35s var(--ease-expo), border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .contact-card:hover {
+      transform: translateX(6px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-card-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--bg-forest);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .contact-value {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--ink-dark);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-cream);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-dark);
+      transition: all 0.25s;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-forest);
+      color: var(--gold-light);
+      border-color: var(--bg-forest);
+    }
+
+    .contact-form-card {
+      background: var(--bg-forest-deep);
+      color: var(--ink-light);
+      padding: clamp(1.8rem, 4vw, 2.75rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .contact-form-card h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .contact-form-sub {
+      font-size: 0.92rem;
+      color: var(--ink-light-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+
+    .form-field select option {
+      background: var(--bg-forest-deep);
+      color: #fff;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.6rem;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--ink-light-muted);
+      margin-top: 1rem;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #121914;
+      color: var(--ink-light-muted);
+      padding: 3rem 0 3.75rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-right: 4.5rem;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .footer-brand span {
+      color: var(--gold-light);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    /* LIGHTBOX MODAL */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 21, 17, 0.95);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(1rem, 3vw, 2.5rem);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s var(--ease-expo), visibility 0.35s;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-top {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ink-light);
+      z-index: 2;
+    }
+
+    .lightbox-counter {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+    }
+
+    .lightbox-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 1.4rem;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s, background-color 0.25s;
+    }
+
+    .lightbox-close:hover {
+      transform: rotate(90deg);
+      background: rgba(198, 164, 115, 0.28);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: min(1140px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .lightbox-img-wrap {
+      max-height: 76vh;
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      background: #141c17;
+      transition: transform 0.35s var(--ease-expo), opacity 0.35s;
+    }
+
+    .lightbox-img {
+      max-height: 76vh;
+      max-width: min(1020px, 86vw);
+      object-fit: contain;
+    }
+
+    .lightbox-nav {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(25, 34, 28, 0.78);
+      color: #fff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--gold);
+      color: #161d18;
+      border-color: var(--gold);
+      transform: scale(1.06);
+    }
+
+    .lightbox-caption {
+      margin-top: 1.15rem;
+      text-align: center;
+      color: var(--ink-light);
+    }
+
+    .lightbox-caption h4 {
+      font-size: 1.6rem;
+      color: #fff;
+    }
+
+    .lightbox-caption p {
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Floating Action Buttons */
+    .floating-actions {
+      position: fixed;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .fab-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.3s var(--ease-expo), opacity 0.3s;
+    }
+
+    .fab-btn:hover {
+      transform: translateY(-4px) scale(1.06);
+    }
+
+    .fab-whatsapp {
+      background: #1f8a4c;
+      color: #fff;
+    }
+
+    .fab-top {
+      background: var(--bg-forest);
+      color: var(--gold-light);
+      border: 1px solid var(--border-dark);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fab-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 2rem;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-forest-deep);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      z-index: 2500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s var(--ease-expo);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .hero-inner,
+      .about-grid,
+      .lighting-layout,
+      .presence-wrap,
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .services-grid,
+      .process-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .nav-links,
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        width: calc(100% - 2rem);
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 6.2rem;
+        padding-bottom: 3rem;
+      }
+
+      .hero-inner {
+        gap: 2rem;
+      }
+
+      .hero-panel-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .hero-stat-num {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+      }
+
+      .hero-stat-lbl {
+        font-size: 0.7rem;
+      }
+
+      .location-chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer {
+        padding: 2.5rem 0 5.5rem;
+      }
+
+      .footer-inner {
+        padding-right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .floating-actions {
+        right: 1rem;
+        bottom: 1rem;
+      }
+
+      .fab-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        z-index: 3;
+      }
+
+      .lightbox-prev { left: 0.5rem; }
+      .lightbox-next { right: 0.5rem; }
+
+      .lightbox-img-wrap,
+      .lightbox-img {
+        max-height: 64vh;
+        max-width: 94vw;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .about-visual {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-frame.wide {
+        margin-top: 0;
+      }
+
+      .about-floating-card {
+        position: static;
+        transform: none;
+        animation: none;
+        margin-top: 0.5rem;
+        justify-content: flex-start;
+        white-space: normal;
+        width: 100%;
+      }
+
+      .services-grid,
+      .process-grid,
+      .gallery-grid,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .lighting-hud {
+        position: static;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        border-radius: 0;
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(25, 34, 28, 0.96);
+      }
+
+      .lighting-step:hover,
+      .lighting-step.active {
+        transform: none;
+      }
+
+      .lighting-step.active {
+        border-left: 3px solid var(--gold);
+      }
+
+      .lighting-step {
+        padding: 0.82rem 0.9rem;
+        align-items: flex-start;
+      }
+
+      .filter-bar {
+        gap: 0.5rem;
+      }
+
+      .filter-btn {
+        padding: 0.52rem 0.92rem;
+        font-size: 0.78rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.82rem;
+        padding: 0.88rem 1.25rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .navbar {
+        padding: 0.85rem 1rem;
+      }
+
+      .navbar.scrolled {
+        padding: 0.7rem 1rem;
+      }
+
+      .brand {
+        gap: 0.6rem;
+      }
+
+      .brand-monogram {
+        width: 34px;
+        height: 34px;
+        font-size: 1.05rem;
+      }
+
+      .brand-name {
+        font-size: 1.05rem;
+        letter-spacing: 0.05em;
+      }
+
+      .brand-tag {
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .hero-badge {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        padding: 0.4rem 0.78rem;
+      }
+
+      .location-chips {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-card {
+        flex-wrap: wrap;
+        padding: 1rem 1.05rem;
+      }
+
+      .contact-value {
+        font-size: 0.94rem;
+      }
+    }
+
+    @media (hover: none) {
+      .gallery-zoom-chip {
+        opacity: 0.88;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .js-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <script>
+    document.documentElement.classList.add('js-ready');
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-mark"><span>Unique Design</span></div>
+    <div class="preloader-sub">Interior Design &bull; Space Planning &bull; Turnkey Execution</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="brand" aria-label="Unique Design Home">
+      <div class="brand-monogram">UD</div>
+      <div class="brand-text">
+        <span class="brand-name">Unique <span>Design</span></span>
+        <span class="brand-tag">Interior Design &amp; Turnkey</span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">Philosophy</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#lighting-study" class="nav-link">Lighting Lab</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#approach" class="nav-link">Approach</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="nav-cta nav-cta-desktop">Get in Touch</a>
+
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+    <a href="#home" data-drawer-link>Home</a>
+    <a href="#about" data-drawer-link>Philosophy</a>
+    <a href="#services" data-drawer-link>Services</a>
+    <a href="#lighting-study" data-drawer-link>Lighting Lab</a>
+    <a href="#portfolio" data-drawer-link>Portfolio</a>
+    <a href="#approach" data-drawer-link>Approach</a>
+    <a href="#contact" data-drawer-link>Contact</a>
+    <a href="#contact" class="nav-cta" data-drawer-link style="margin-top:0.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.85rem;">Get in Touch</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides" aria-hidden="true">
+      <div class="hero-slide active" style="background-image: url('images/terrace-banquet-05.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/villa-living-1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/bar-twilight-glow.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/terrace-elevator-lobby-14.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/villa-dining-2.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-vertical-lines" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Unique Design &middot; Pune, Maharashtra</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line"><span class="line-inner">Transforming Spaces.</span></span>
+          <span class="line"><span class="line-inner">Creating <em>Enduring</em></span></span>
+          <span class="line"><span class="line-inner">Experiences.</span></span>
+        </h1>
+
+        <p class="hero-subtitle">
+          A considered approach to beautiful, functional and enduring interiors &mdash; spanning interior design, thoughtful space planning, and coordinated turnkey execution across Pune.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn-primary">
+            Explore 49 Curated Works
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#lighting-study" class="btn-secondary">
+            Launch Lighting Lab
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Studio overview">
+        <div class="hero-panel-head">
+          <div>
+            <div class="hero-panel-role">Interior Design &amp; Turnkey</div>
+            <div class="hero-panel-title">Unique Design</div>
+          </div>
+          <span class="mono" style="font-size:0.74rem;color:var(--gold-light);">PUNE, MH</span>
+        </div>
+
+        <div class="hero-panel-stats">
+          <div>
+            <div class="hero-stat-num">54</div>
+            <div class="hero-stat-lbl">Unique Renders</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">8</div>
+            <div class="hero-stat-lbl">Core Services</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">6</div>
+            <div class="hero-stat-lbl">Pune Zones</div>
+          </div>
+        </div>
+
+        <div class="hero-slide-controls">
+          <span class="hero-slide-caption" id="heroSlideCaption">01 / Checkerboard Marble Terrace Banquet</span>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero showcase slides">
+            <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+            <button class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
+            <button class="hero-dot" data-slide="4" aria-label="Slide 5"></button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURAL MARQUEE RIBBON -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Interior Design</span><span class="marquee-sep">&diams;</span>
+        <span>Space Planning</span><span class="marquee-sep">&diams;</span>
+        <span>Turnkey Execution</span><span class="marquee-sep">&diams;</span>
+        <span>Pune, Maharashtra</span><span class="marquee-sep">&diams;</span>
+        <span>Form &amp; Function</span><span class="marquee-sep">&diams;</span>
+        <span>Layered Lighting</span><span class="marquee-sep">&diams;</span>
+      </div>
+      <div class="marquee-group">
+        <span>Interior Design</span><span class="marquee-sep">&diams;</span>
+        <span>Space Planning</span><span class="marquee-sep">&diams;</span>
+        <span>Turnkey Execution</span><span class="marquee-sep">&diams;</span>
+        <span>Pune, Maharashtra</span><span class="marquee-sep">&diams;</span>
+        <span>Form &amp; Function</span><span class="marquee-sep">&diams;</span>
+        <span>Layered Lighting</span><span class="marquee-sep">&diams;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT & DESIGN PHILOSOPHY -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual" data-reveal="left">
+        <div class="about-frame tall">
+          <img src="images/villa-foyer-1.jpg" alt="Carved timber entrance foyer visual by Unique Design" loading="lazy" />
+        </div>
+        <div class="about-frame wide">
+          <img src="images/terrace-lounge-08.jpg" alt="Bookmatched marble lounge opening onto landscaped terrace" loading="lazy" />
+        </div>
+        <div class="about-floating-card">
+          <div class="about-floating-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.68rem;color:var(--gold-light);letter-spacing:0.12em;">PUNE &bull; TURNKEY SOLUTIONS</div>
+            <div style="font-size:0.9rem;font-weight:600;">Space Planning to Finish Coordination</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal="right">
+        <span class="section-kicker">Design Philosophy</span>
+        <h2 class="section-title">A design studio<br />built around you</h2>
+        <p class="section-lead">
+          At <strong>Unique Design</strong>, we believe that a well-designed space should do more than look beautiful. It should support the way people live, work and connect. Our approach brings together thoughtful space planning, balanced aesthetics and practical detailing to shape interiors that feel personal, comfortable and timeless.
+        </p>
+        <p class="section-lead" style="margin-top:0.95rem;">
+          Good design is a balance of form and function. We value clean planning, considered material choices, useful storage, layered lighting and details that make everyday spaces easier to enjoy.
+        </p>
+
+        <div class="philosophy-quote">
+          <blockquote>&ldquo;Design with purpose. Detail with passion. Deliver with excellence.&rdquo;</blockquote>
+        </div>
+
+        <div class="deliver-card">
+          <div class="deliver-title">What We Aim to Deliver</div>
+          <ul class="deliver-list">
+            <li>Interiors shaped around the client&apos;s requirements</li>
+            <li>Thoughtful use of available space and natural light</li>
+            <li>A consistent design language across rooms and zones</li>
+            <li>Practical material and finish selections</li>
+            <li>Clear coordination from concept through execution</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION (All 8 exact offerings) -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <div class="services-header" data-reveal>
+        <div>
+          <span class="section-kicker">What We Offer</span>
+          <h2 class="section-title">Spaces. Functions. Possibilities.</h2>
+        </div>
+        <p class="section-lead">
+          From a single room to a complete property, Unique Design offers interior design services focused on cohesive planning and a refined finished environment.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card" data-reveal style="transition-delay:0.04s;">
+          <div class="service-num">
+            <span>01 / HOMES</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z" />
+              </svg>
+            </div>
+          </div>
+          <h3>Residential Interiors</h3>
+          <p>Apartments, villas and homes designed to reflect the people who live in them.</p>
+        </article>
+
+        <article class="service-card" data-reveal style="transition-delay:0.08s;">
+          <div class="service-num">
+            <span>02 / SOCIAL</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="12" rx="2" />
+                <path d="M7 17v3M17 17v3M3 12h18" />
+              </svg>
+            </div>
+          </div>
+          <h3>Living &amp; Dining Spaces</h3>
+          <p>Welcoming layouts, feature walls, furniture planning and lighting concepts.</p>
+        </article>
+
+        <article class="service-card" data-reveal style="transition-delay:0.12s;">
+          <div class="service-num">
+            <span>03 / SUITES</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 19V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12M3 14h18M7 9h4M13 9h4" />
+              </svg>
+            </div>
+          </div>
+          <h3>Bedrooms &amp; Wardrobes</h3>
+          <p>Comfort-led bedroom concepts, storage planning and tailored furniture.</p>
+        </article>
+
+        <article class="service-card" data-reveal style="transition-delay:0.16s;">
+          <div class="service-num">
+            <span>04 / CULINARY</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="16" rx="1" />
+                <path d="M3 10h18M10 10v10" />
+              </svg>
+            </div>
+          </div>
+          <h3>Modular Kitchens</h3>
+          <p>Functional kitchen layouts, cabinet planning and finish coordination.</p>
+        </article>
+
+        <article class="service-card" data-reveal style="transition-delay:0.2s;">
+          <div class="service-num">
+            <span>05 / WORKSPACES</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2" />
+              </svg>
+            </div>
+          </div>
+          <h3>Commercial &amp; Office Spaces</h3>
+          <p>Work environments planned for usability, identity and a professional experience.</p>
+        </article>
+
+        <article class="service-card" data-reveal style="transition-delay:0.24s;">
+          <div class="service-num">
+            <span>06 / AMBIENCE</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </div>
+          </div>
+          <h3>Ceiling &amp; Lighting</h3>
+          <p>False ceiling concepts, ambient lighting and accent illumination.</p>
+        </article>
+
+        <article class="service-card" data-reveal style="transition-delay:0.28s;">
+          <div class="service-num">
+            <span>07 / PLANNING</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+          </div>
+          <h3>3D Visualization &amp; Space Planning</h3>
+          <p>Visual concepts and layout planning to help communicate the design direction.</p>
+        </article>
+
+        <article class="service-card" data-reveal style="transition-delay:0.32s;">
+          <div class="service-num">
+            <span>08 / TURNKEY</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+          </div>
+          <h3>Turnkey Interior Execution</h3>
+          <p>Coordinated implementation of the approved design scope.</p>
+        </article>
+      </div>
+
+      <div class="commitment-banner" data-reveal>
+        <span>Our Commitment</span>
+        <p>Every project is different. We work towards a design outcome that respects the brief, makes the best use of the space and brings visual harmony to the finished interior. Project scope, specifications, timelines and execution details are finalized in consultation with each client.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DAY-TO-NIGHT LIGHTING STUDY -->
+  <section class="section dark-section lighting-section" id="lighting-study">
+    <div class="container">
+      <div class="portfolio-top" style="margin-bottom:2.4rem;" data-reveal>
+        <div>
+          <span class="section-kicker">Ceiling &amp; Lighting Lab</span>
+          <h2 class="section-title">Terrace Onyx Bar &mdash; Six Atmospheres</h2>
+          <p class="section-lead">
+            Layered ambient and accent illumination tested before site execution &mdash; scrub or auto-cycle through six atmospheric lighting states from natural daylight to deep evening glow.
+          </p>
+        </div>
+        <span class="portfolio-count-pill" style="background:rgba(198,164,115,0.14);border:1px solid var(--border-dark);">
+          6 Lighting Moods
+        </span>
+      </div>
+
+      <div class="lighting-layout">
+        <div class="lighting-stage" data-reveal="scale" id="lightingStage">
+          <div class="lighting-viewport">
+            <img class="lighting-layer active" src="images/bar-day-natural.jpg" alt="Terrace Onyx Bar in crisp natural daylight with LED strip off" />
+            <img class="lighting-layer" src="images/bar-day-led.jpg" alt="Terrace Onyx Bar in daylight with warm under-counter LED illumination" />
+            <img class="lighting-layer" src="images/bar-evening-sky.jpg" alt="Terrace Onyx Bar under evening blue hour sky with warm onyx glow" />
+            <img class="lighting-layer" src="images/bar-twilight-glow.jpg" alt="Terrace Onyx Bar at twilight with backlit shelving and warm counter wash" />
+            <img class="lighting-layer" src="images/bar-night-warm.jpg" alt="Terrace Onyx Bar in vibrant warm night cocktail lighting" />
+            <img class="lighting-layer" src="images/bar-night-midnight.jpg" alt="Terrace Onyx Bar in deep midnight architectural lighting" />
+          </div>
+
+          <div class="lighting-hud">
+            <div>
+              <div class="lighting-hud-spec" id="lightingHudSpec">MODE 01 / 06 &middot; 5600K DAYLIGHT</div>
+              <div class="lighting-hud-title" id="lightingHudTitle">01. Pure Natural Daylight</div>
+            </div>
+            <button type="button" class="lighting-autoplay-btn" id="lightingAutoplayBtn">
+              <span id="lightingPlayIcon">&#9208;</span>
+              <span id="lightingPlayLabel">Auto-Cycle: On</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lighting-controls" data-reveal="right">
+          <button type="button" class="lighting-step active" data-light-idx="0">
+            <div>
+              <div class="lighting-step-name">01. Pure Natural Daylight</div>
+              <div class="lighting-step-desc">Unlit stonework showing natural marble veining and canopy shadows</div>
+            </div>
+            <span class="lighting-step-temp">5600K</span>
+          </button>
+
+          <button type="button" class="lighting-step" data-light-idx="1">
+            <div>
+              <div class="lighting-step-name">02. Daylight + Accent LEDs</div>
+              <div class="lighting-step-desc">Balanced afternoon ambient sky paired with warm under-counter strip</div>
+            </div>
+            <span class="lighting-step-temp">4800K</span>
+          </button>
+
+          <button type="button" class="lighting-step" data-light-idx="2">
+            <div>
+              <div class="lighting-step-name">03. Blue-Hour Dusk Transition</div>
+              <div class="lighting-step-desc">Cool indigo sky contrasting the glowing backlit bar fascia</div>
+            </div>
+            <span class="lighting-step-temp">3400K</span>
+          </button>
+
+          <button type="button" class="lighting-step" data-light-idx="3">
+            <div>
+              <div class="lighting-step-name">04. Golden Twilight Lounge</div>
+              <div class="lighting-step-desc">Rich amber shelving, soffit washes, and warm bar reflection</div>
+            </div>
+            <span class="lighting-step-temp">3000K</span>
+          </button>
+
+          <button type="button" class="lighting-step" data-light-idx="4">
+            <div>
+              <div class="lighting-step-name">05. Warm Night Hospitality</div>
+              <div class="lighting-step-desc">Full cocktail-hour illumination across bar front and upper shelves</div>
+            </div>
+            <span class="lighting-step-temp">2700K</span>
+          </button>
+
+          <button type="button" class="lighting-step" data-light-idx="5">
+            <div>
+              <div class="lighting-step-name">06. Deep Midnight Drama</div>
+              <div class="lighting-step-desc">Focused low-glare architectural spotlights with moody night backdrop</div>
+            </div>
+            <span class="lighting-step-temp">2400K</span>
+          </button>
+
+          <div class="lighting-slider-wrap">
+            <div class="lighting-slider-label">
+              <span>DAYLIGHT</span>
+              <span>SCRUB TIME OF DAY</span>
+              <span>MIDNIGHT</span>
+            </div>
+            <input type="range" min="0" max="5" step="1" value="0" class="lighting-range" id="lightingRange" aria-label="Scrub time of day lighting simulation" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN PORTFOLIO GALLERY -->
+  <section class="section portfolio-section" id="portfolio">
+    <div class="container">
+      <div class="portfolio-top" data-reveal>
+        <div>
+          <span class="section-kicker">3D Visualizations &amp; Spatial Work</span>
+          <h2 class="section-title">Design Portfolio</h2>
+          <p class="section-lead">
+            Explore 49 curated views spanning living and dining spaces, tailored bedrooms and wardrobes, modular kitchens, hospitality terraces, commercial lounges, and stone baths.
+          </p>
+        </div>
+        <div class="portfolio-count-pill" id="activeCountPill">Showing 49 of 49 Unique Views</div>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter portfolio by space type"></div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- OUR APPROACH / PROCESS SECTION -->
+  <section class="section process-section" id="approach">
+    <div class="container">
+      <div data-reveal>
+        <span class="section-kicker">Our Approach</span>
+        <h2 class="section-title">Understand. Plan. Design. Execute.</h2>
+        <p class="section-lead">
+          Four disciplined milestones bringing thoughtful planning, balanced aesthetics, and practical site execution together.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <article class="process-step" data-reveal style="transition-delay:0.05s;">
+          <div class="process-step-num">01</div>
+          <h3>Understand</h3>
+          <p>We begin with your needs, lifestyle, aspirations and the character of the space.</p>
+        </article>
+
+        <article class="process-step" data-reveal style="transition-delay:0.12s;">
+          <div class="process-step-num">02</div>
+          <h3>Plan</h3>
+          <p>We organize layouts and functions to make every area work better.</p>
+        </article>
+
+        <article class="process-step" data-reveal style="transition-delay:0.19s;">
+          <div class="process-step-num">03</div>
+          <h3>Design</h3>
+          <p>We bring materials, colours, lighting and details together into a coherent concept.</p>
+        </article>
+
+        <article class="process-step" data-reveal style="transition-delay:0.26s;">
+          <div class="process-step-num">04</div>
+          <h3>Execute</h3>
+          <p>We focus on coordination, finish quality and careful attention to detail.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENCE ACROSS PUNE -->
+  <section class="presence-section" id="presence">
+    <div class="container presence-wrap">
+      <div data-reveal="left">
+        <span class="section-kicker">Pune, Maharashtra</span>
+        <h2 class="section-title" style="margin-bottom:0.8rem;">A presence across Pune</h2>
+        <p class="section-lead">
+          Our project experience includes work across established residential and growth destinations in Pune. The locations alongside represent our stated project presence.
+        </p>
+      </div>
+
+      <div class="location-chips" data-reveal="right">
+        <div class="location-chip"><span class="location-dot"></span>Magarpatta City</div>
+        <div class="location-chip"><span class="location-dot"></span>Kalyani Nagar</div>
+        <div class="location-chip"><span class="location-dot"></span>Kharadi</div>
+        <div class="location-chip"><span class="location-dot"></span>Bibwewadi</div>
+        <div class="location-chip"><span class="location-dot"></span>Bavdhan</div>
+        <div class="location-chip"><span class="location-dot"></span>Amanora City</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-layout">
+      <div data-reveal="left">
+        <span class="section-kicker">Get in Touch</span>
+        <h2 class="section-title">Start Your Space<br />With Unique Design</h2>
+        <p class="section-lead">
+          Reach out to discuss residential interiors, space planning, modular kitchens, commercial offices, or turnkey interior execution anywhere in Pune, Maharashtra.
+        </p>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Pune, Maharashtra</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Phone Line 01</div>
+                <div class="contact-value"><a href="tel:+919422521525">+91 94225 21525</a></div>
+              </div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="+91 94225 21525">Copy</button>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Phone Line 02</div>
+                <div class="contact-value"><a href="tel:+919028533496">+91 90285 33496</a></div>
+              </div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="+91 90285 33496">Copy</button>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Phone Line 03</div>
+                <div class="contact-value"><a href="tel:+918308057237">+91 83080 57237</a></div>
+              </div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="+91 83080 57237">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card" data-reveal="right">
+        <h3>Project Consultation Brief</h3>
+        <p class="contact-form-sub">Select your service and Pune location to message Unique Design directly on WhatsApp or copy your brief.</p>
+
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="inqName">Your Name</label>
+              <input id="inqName" type="text" placeholder="e.g. Rohan Deshmukh" required />
+            </div>
+
+            <div class="form-field">
+              <label for="inqPhone">Phone Number</label>
+              <input id="inqPhone" type="tel" placeholder="+91 98XXXXXXXX" />
+            </div>
+
+            <div class="form-field">
+              <label for="inqScope">Service Scope</label>
+              <select id="inqScope">
+                <option value="Residential Interiors">Residential Interiors</option>
+                <option value="Living & Dining Spaces">Living &amp; Dining Spaces</option>
+                <option value="Bedrooms & Wardrobes">Bedrooms &amp; Wardrobes</option>
+                <option value="Modular Kitchens">Modular Kitchens</option>
+                <option value="Commercial & Office Spaces">Commercial &amp; Office Spaces</option>
+                <option value="Ceiling & Lighting">Ceiling &amp; Lighting</option>
+                <option value="3D Visualization & Space Planning">3D Visualization &amp; Space Planning</option>
+                <option value="Turnkey Interior Execution">Turnkey Interior Execution</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="inqArea">Pune Locality</label>
+              <select id="inqArea">
+                <option value="Magarpatta City">Magarpatta City</option>
+                <option value="Kalyani Nagar">Kalyani Nagar</option>
+                <option value="Kharadi">Kharadi</option>
+                <option value="Bibwewadi">Bibwewadi</option>
+                <option value="Bavdhan">Bavdhan</option>
+                <option value="Amanora City">Amanora City</option>
+                <option value="Other Pune Locality">Other Pune Locality</option>
+              </select>
+            </div>
+
+            <div class="form-field full">
+              <label for="inqTargetNum">Preferred Contact Line</label>
+              <select id="inqTargetNum">
+                <option value="919422521525">+91 94225 21525 (Primary)</option>
+                <option value="919028533496">+91 90285 33496</option>
+                <option value="918308057237">+91 83080 57237</option>
+              </select>
+            </div>
+
+            <div class="form-field full">
+              <label for="inqNotes">Project Brief</label>
+              <textarea id="inqNotes" rows="3" placeholder="Property type (2/3/4 BHK, villa, office), approx. area, timeline..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" style="flex:1;justify-content:center;">
+              Send via WhatsApp
+            </button>
+            <button type="button" id="copyBriefBtn" class="btn-secondary" style="flex:1;justify-content:center;">
+              Copy Brief
+            </button>
+          </div>
+          <p class="form-note">Launches WhatsApp directly with Unique Design on your selected studio number (+91 94225 21525 / 90285 33496 / 83080 57237).</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Unique <span>Design</span></div>
+        <div style="font-size:0.84rem;margin-top:0.25rem;">
+          Interior Design &bull; Space Planning &bull; Turnkey Execution &middot; Pune, Maharashtra &middot; 9422521525 / 9028533496 / 8308057237
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Top</a>
+        <a href="#services">Services</a>
+        <a href="#lighting-study">Lighting Lab</a>
+        <a href="#portfolio">Portfolio (49 Views)</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+    <div class="lightbox-top">
+      <div class="lightbox-counter" id="lightboxCounter">01 / 49</div>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close viewer">&times;</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8592;</button>
+      <div class="lightbox-img-wrap">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8594;</button>
+    </div>
+
+    <div class="lightbox-caption">
+      <h4 id="lightboxTitle"></h4>
+      <p id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <!-- FLOATING ACTIONS -->
+  <div class="floating-actions">
+    <button type="button" class="fab-btn fab-top" id="backToTop" aria-label="Scroll back to top" title="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <a href="https://wa.me/919422521525" target="_blank" rel="noopener noreferrer" class="fab-btn fab-whatsapp" aria-label="Chat on WhatsApp with Unique Design" title="WhatsApp +91 94225 21525">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 49 Completely Unique Portfolio Views (48 non-bar renders + 1 twilight Onyx Bar highlight).
+         The remaining 5 Onyx Bar renders live in the Ceiling & Lighting Lab above = all 54 unique images. */
+      const GALLERY_ITEMS = [
+        { file: 'villa-living-1.jpg', cat: 'Living Rooms', title: 'Coffered Villa Drawing Room', desc: 'Inset timber coffer ceiling, arc floor lamp, and limestone seating palette' },
+        { file: 'terrace-banquet-05.jpg', cat: 'Terrace & Hospitality', title: 'Checkerboard Marble Terrace Banquet', desc: 'Grand open-air banquet seating with rattan cylinder pendants' },
+        { file: 'villa-dining-2.jpg', cat: 'Kitchen & Dining', title: 'Arched Crockery & Fluted Dining', desc: 'Fluted island counter, arched illuminated cabinet, and marble dining table' },
+        { file: 'villa-bedroom-1a.jpg', cat: 'Bedrooms', title: 'Botanical Mural Master Suite', desc: 'Coffered oak overhead framing and bespoke panoramic headboard mural' },
+        { file: 'terrace-elevator-lobby-14.jpg', cat: 'Spaces & Joinery', title: 'Chevron-Brass Marble Lobby', desc: 'Double-height white marble lift lobby inlaid with geometric brass strips' },
+
+        { file: 'villa-living-2.jpg', cat: 'Living Rooms', title: 'Limewash Media & Backlit Lounge', desc: 'Backlit fluted shelving flanking a warm minimalist limewash console' },
+        { file: 'bar-twilight-glow.jpg', cat: 'Terrace & Hospitality', title: 'Onyx Sky-Lounge Bar (Twilight)', desc: 'Featured across 6 interactive lighting modes in the Lighting Lab above', badge: '6 Lighting Modes' },
+        { file: 'villa-kitchen-1.jpg', cat: 'Kitchen & Dining', title: 'Cashmere & Oak Modular Kitchen', desc: 'Floor-to-ceiling tall units with built-in ovens and veined stone splashback' },
+        { file: 'villa-bathroom-4a.jpg', cat: 'Bathrooms', title: 'Freestanding Soaking Tub Suite', desc: 'Glass-partitioned wet zone with brushed brass rain shower and sculptural tub' },
+        { file: 'terrace-hall-01.jpg', cat: 'Terrace & Hospitality', title: 'Canopy-Lit Open-Air Dining Hall', desc: 'Coffered timber pergola wrapped in cascading terrace greenery' },
+
+        { file: 'living-charcoal-wall.jpeg', cat: 'Living Rooms', title: 'Charcoal Fluted Living & Divider', desc: 'Grooved dark accent wall with metallic wall sculpture and slatted partition' },
+        { file: 'terrace-suite-bed-12.jpg', cat: 'Bedrooms', title: 'Glass Terrace Garden Suite', desc: 'Corner wrap-around glazing with recessed linear track lighting' },
+        { file: 'villa-dining-1.jpg', cat: 'Kitchen & Dining', title: 'Conservatory Garden Dining', desc: 'Curved panoramic windows embracing mature greens around a sculpted stone table' },
+        { file: 'villa-foyer-1.jpg', cat: 'Spaces & Joinery', title: 'Lattice Timber Entrance Foyer', desc: 'Carved wooden main door with oversized brass pull and cove-lit artwork' },
+        { file: 'villa-bedroom-2a.jpg', cat: 'Bedrooms', title: 'Fluted Velvet Headboard Suite', desc: 'Misty landscape mural set behind vertical upholstered headboard channels' },
+
+        { file: 'living-teak-tv-wall.jpeg', cat: 'Living Rooms', title: 'Teak Feature Entertainment Wall', desc: 'Floating media credenza paired with teal accent armchairs and marble backdrop' },
+        { file: 'terrace-colonnade-02.jpg', cat: 'Terrace & Hospitality', title: 'Tropical Timber Terrace Colonnade', desc: 'Shaded pergola walkway lined with woven cane pendants and planter borders' },
+        { file: 'kitchen-copper-pendant.jpeg', cat: 'Kitchen & Dining', title: 'Copper Dome Breakfast Kitchen', desc: 'Warm metallic pendant light anchored above a veined marble dining bar' },
+        { file: 'villa-bathroom-1.jpg', cat: 'Bathrooms', title: 'Travertine & Hanging Brass Bath', desc: 'Monolithic stone washbasin paired with suspended oval brass frame mirror' },
+        { file: 'villa-bedroom-3a.jpg', cat: 'Bedrooms', title: 'Woven Rattan Wardrobe Suite', desc: 'Tactile cane-front wardrobe doors balanced with soft plaster bedside sconces' },
+
+        { file: 'terrace-booths-03.jpg', cat: 'Terrace & Hospitality', title: 'Backlit Slat Courtyard Booths', desc: 'Semi-private hospitality alcoves framed around an indoor courtyard tree' },
+        { file: 'living-coffered-ceiling.jpeg', cat: 'Living Rooms', title: 'Open-Plan Coffered Living Lounge', desc: 'Continuous ceiling timber grid connecting TV lounge and kitchen pass-through' },
+        { file: 'villa-foyer-2.jpg', cat: 'Spaces & Joinery', title: 'Woven Cane Corridor Gallery', desc: 'Floating entryway cabinetry with brass pulls and sculptural wall sconces' },
+        { file: 'villa-bedroom-4a.jpg', cat: 'Bedrooms', title: 'Scalloped Coffer Horizon Suite', desc: 'Recessed scalloped ceiling medallion casting a soft halo above the bed' },
+        { file: 'villa-bathroom-2.jpg', cat: 'Bathrooms', title: 'Backlit Organic Mirror Vanity', desc: 'Pebble-form backlit mirror anchored over linear fluted stone cladding' },
+
+        { file: 'terrace-garden-04.jpg', cat: 'Terrace & Hospitality', title: 'Frangipani Garden Terrace Seating', desc: 'Raised granite planters with mature flowering trees enclosing cafe tables' },
+        { file: 'kitchen-lshape-view.jpeg', cat: 'Kitchen & Dining', title: 'Champagne Gloss L-Shape Kitchen', desc: 'Reflective lacquer upper cabinetry paired with warm backlit display niches' },
+        { file: 'villa-walkin.jpg', cat: 'Spaces & Joinery', title: 'L-Shaped Cane Walk-In Closet', desc: 'Bespoke cane-paneled wardrobe run leading to a sunlit dressing niche' },
+        { file: 'bedroom-window-headboard.jpeg', cat: 'Bedrooms', title: 'Framed Walnut Window Bedroom', desc: 'Custom walnut millwork wrapping the bed headboard beneath classic damask texture' },
+        { file: 'terrace-lounge-08.jpg', cat: 'Terrace & Hospitality', title: 'Bookmatched Black Marble Lounge', desc: 'Dramatic dark veined stone wall opening seamlessly onto bamboo garden seating' },
+
+        { file: 'villa-bedroom-1b.jpg', cat: 'Bedrooms', title: 'Beaded Console Dressing Wall', desc: 'Sculpted bobbin-leg wooden console paired with an asymmetric mirror' },
+        { file: 'terrace-alfresco-06.jpg', cat: 'Terrace & Hospitality', title: 'Alfresco Loggia & Sanctuary', desc: 'Serene focal sculpture framed by outdoor stone flooring and bamboo edge' },
+        { file: 'villa-bathroom-3.jpg', cat: 'Bathrooms', title: 'Arched Niche Pill-Mirror Bath', desc: 'Recessed arched shower shelving paired with pill-shaped backlit vanity mirror' },
+        { file: 'bedroom-3d-wave-tv.jpeg', cat: 'Bedrooms', title: '3D Sculpted Wave Media Bedroom', desc: 'Textured parametric white wall panel with full-height dressing mirror' },
+        { file: 'terrace-gym-11.jpg', cat: 'Spaces & Joinery', title: 'Palm-View Private Fitness Studio', desc: 'Full-wall mirrored exercise studio opening out to a tropical palm garden' },
+
+        { file: 'villa-bedroom-2b.jpg', cat: 'Bedrooms', title: 'Fluted Oak Credenza Elevation', desc: 'Warm oak fluted drawers opposite the bed with sculptural ceramic sconces' },
+        { file: 'terrace-pavilion-07.jpg', cat: 'Terrace & Hospitality', title: 'Glass-Enclosed Terrace Pavilion', desc: 'Seamless structural glass facade uniting indoor lounge and deck seating' },
+        { file: 'bedroom-corner-windows.jpeg', cat: 'Bedrooms', title: 'Corner-Lit Oak Master Bedroom', desc: 'Wrap-around headboard framing dual corner windows and floating nightstands' },
+        { file: 'wardrobe-oak-hinged.jpeg', cat: 'Spaces & Joinery', title: 'Full-Height Oak & Mirror Wardrobe', desc: 'Floor-to-ceiling hinged cabinetry with integrated dressing mirror and loft storage' },
+        { file: 'villa-bathroom-4b.jpg', cat: 'Bathrooms', title: 'Ribbed-Ceiling Travertine Vanity', desc: 'Textured travertine vessel basin beneath warm fluted timber ceiling slats' },
+
+        { file: 'villa-bedroom-3b.jpg', cat: 'Bedrooms', title: 'Curved Plaster TV Feature Wall', desc: 'Soft architectural wall curvature balanced with a cantilevered oak ledge' },
+        { file: 'terrace-bar-seating-09.jpg', cat: 'Terrace & Hospitality', title: 'Garden-Edge High-Top Bar Lounge', desc: 'Elevated timber counter seating overlooking lush perimeter foliage' },
+        { file: 'bedroom-glass-wardrobe.jpeg', cat: 'Bedrooms', title: 'Fluted Slats & Sliding Wardrobe', desc: 'Gloss white sliding wardrobe balanced against rich dark timber headboard slats' },
+        { file: 'study-floating-nook.jpeg', cat: 'Spaces & Joinery', title: 'Cantilevered Study & Tower Shelves', desc: 'Space-efficient floating white workstation with warm backlit display shelving' },
+        { file: 'villa-bedroom-4b.jpg', cat: 'Bedrooms', title: 'Rounded Oak Credenza & Reliefs', desc: 'Softly bullnosed dresser unit flanked by minimal square plaster reliefs' },
+
+        { file: 'terrace-lounge-side-10.jpg', cat: 'Terrace & Hospitality', title: 'Monochrome Stone Club Elevation', desc: 'Swivel lounge chair and nested marble coffee tables against dark veined stone' },
+        { file: 'bedroom-vanity-wardrobe.jpeg', cat: 'Bedrooms', title: 'Integrated Vanity Wardrobe Suite', desc: 'Recessed full-length dressing niche built flush into sliding oak cabinetry' },
+        { file: 'terrace-suite-wardrobe-13.jpg', cat: 'Spaces & Joinery', title: 'Panorama Glass Suite Wardrobe', desc: 'Flush oak timber wardrobe facade running beside floor-to-ceiling canopy glass' },
+        { file: 'bedroom-kids-study.jpeg', cat: 'Bedrooms', title: 'Youth Bedroom & Study Alcove', desc: 'Tufted upholstered bed, backlit perforated backdrop, and continuous desk return' }
+      ];
+
+      const HERO_CAPTIONS = [
+        '01 / Checkerboard Marble Terrace Banquet',
+        '02 / Coffered Villa Drawing Room',
+        '03 / Onyx Sky-Lounge Terrace Bar (Twilight)',
+        '04 / Chevron-Brass Marble Elevator Lobby',
+        '05 / Arched Crockery & Fluted Dining'
+      ];
+
+      const LIGHTING_MODES = [
+        { spec: 'MODE 01 / 06 · 5600K DAYLIGHT', title: '01. Pure Natural Daylight' },
+        { spec: 'MODE 02 / 06 · 4800K ACCENT LED', title: '02. Daylight + Accent LEDs' },
+        { spec: 'MODE 03 / 06 · 3400K BLUE HOUR', title: '03. Blue-Hour Dusk Transition' },
+        { spec: 'MODE 04 / 06 · 3000K TWILIGHT', title: '04. Golden Twilight Lounge' },
+        { spec: 'MODE 05 / 06 · 2700K NIGHT WARM', title: '05. Warm Night Hospitality' },
+        { spec: 'MODE 06 / 06 · 2400K MIDNIGHT', title: '06. Deep Midnight Drama' }
+      ];
+
+      const CATEGORIES = [
+        'All',
+        'Living Rooms',
+        'Bedrooms',
+        'Kitchen & Dining',
+        'Terrace & Hospitality',
+        'Spaces & Joinery',
+        'Bathrooms'
+      ];
+
+      /* 1. Preloader Dismissal */
+      const preloader = document.getElementById('preloader');
+      const dismissPreloader = () => {
+        if (preloader && !preloader.classList.contains('is-done')) {
+          preloader.classList.add('is-done');
+        }
+      };
+      window.addEventListener('load', () => setTimeout(dismissPreloader, 450));
+      setTimeout(dismissPreloader, 1500);
+
+      /* 2. Scroll Progress, Navbar State & Back-to-Top */
+      const progressEl = document.getElementById('scrollProgress');
+      const navbarEl = document.getElementById('navbar');
+      const backToTopBtn = document.getElementById('backToTop');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressEl) {
+          progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollTop / maxScroll))})`;
+        }
+        if (navbarEl) {
+          navbarEl.classList.toggle('scrolled', scrollTop > 40);
+        }
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle('visible', scrollTop > 520);
+        }
+
+        let currentId = 'home';
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= window.innerHeight * 0.38) {
+            currentId = sec.id;
+          }
+        }
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* 3. Mobile Drawer */
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileClose = document.getElementById('mobileClose');
+      const lightbox = document.getElementById('lightbox');
+
+      function setDrawerOpen(open) {
+        if (!mobileDrawer || !mobileToggle) return;
+        mobileDrawer.classList.toggle('open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        mobileToggle.setAttribute('aria-expanded', String(open));
+        if (!lightbox || !lightbox.classList.contains('open')) {
+          document.body.style.overflow = open ? 'hidden' : '';
+        }
+      }
+
+      if (mobileToggle) mobileToggle.addEventListener('click', () => setDrawerOpen(true));
+      if (mobileClose) mobileClose.addEventListener('click', () => setDrawerOpen(false));
+      document.querySelectorAll('[data-drawer-link]').forEach((a) => {
+        a.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      /* 4. Hero Background Slideshow */
+      const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+      const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+      const heroCaptionEl = document.getElementById('heroSlideCaption');
+      let heroIndex = 0;
+
+      function setHeroSlide(idx) {
+        heroIndex = (idx + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((s, i) => s.classList.toggle('active', i === heroIndex));
+        heroDots.forEach((d, i) => d.classList.toggle('active', i === heroIndex));
+        if (heroCaptionEl) heroCaptionEl.textContent = HERO_CAPTIONS[heroIndex] || '';
+      }
+
+      heroDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          setHeroSlide(Number(dot.dataset.slide || 0));
+        });
+      });
+
+      setInterval(() => setHeroSlide(heroIndex + 1), 6200);
+
+      /* 5. Day-to-Night Lighting Study */
+      const lightLayers = Array.from(document.querySelectorAll('.lighting-layer'));
+      const lightSteps = Array.from(document.querySelectorAll('.lighting-step'));
+      const lightRange = document.getElementById('lightingRange');
+      const lightHudSpec = document.getElementById('lightingHudSpec');
+      const lightHudTitle = document.getElementById('lightingHudTitle');
+      const autoplayBtn = document.getElementById('lightingAutoplayBtn');
+      const playIcon = document.getElementById('lightingPlayIcon');
+      const playLabel = document.getElementById('lightingPlayLabel');
+      let activeLightIdx = 0;
+      let lightAutoplay = true;
+      let lightTimer = null;
+
+      function setLightingMode(idx, fromUser) {
+        activeLightIdx = ((idx % lightLayers.length) + lightLayers.length) % lightLayers.length;
+        lightLayers.forEach((img, i) => img.classList.toggle('active', i === activeLightIdx));
+        lightSteps.forEach((btn, i) => btn.classList.toggle('active', i === activeLightIdx));
+        if (lightRange) lightRange.value = String(activeLightIdx);
+        const info = LIGHTING_MODES[activeLightIdx];
+        if (lightHudSpec) lightHudSpec.textContent = info.spec;
+        if (lightHudTitle) lightHudTitle.textContent = info.title;
+        if (fromUser && lightAutoplay) {
+          restartLightingTimer();
+        }
+      }
+
+      function startLightingTimer() {
+        stopLightingTimer();
+        lightTimer = setInterval(() => {
+          if (lightAutoplay) setLightingMode(activeLightIdx + 1, false);
+        }, 3200);
+      }
+
+      function stopLightingTimer() {
+        if (lightTimer) clearInterval(lightTimer);
+        lightTimer = null;
+      }
+
+      function restartLightingTimer() {
+        if (lightAutoplay) startLightingTimer();
+      }
+
+      lightSteps.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setLightingMode(Number(btn.dataset.lightIdx || 0), true);
+        });
+      });
+
+      if (lightRange) {
+        lightRange.addEventListener('input', () => {
+          setLightingMode(Number(lightRange.value), true);
+        });
+      }
+
+      if (autoplayBtn) {
+        autoplayBtn.addEventListener('click', () => {
+          lightAutoplay = !lightAutoplay;
+          if (playIcon) playIcon.textContent = lightAutoplay ? '⏸' : '▶';
+          if (playLabel) playLabel.textContent = lightAutoplay ? 'Auto-Cycle: On' : 'Auto-Cycle: Paused';
+          if (lightAutoplay) startLightingTimer();
+          else stopLightingTimer();
+        });
+      }
+
+      startLightingTimer();
+
+      /* 6. Portfolio Rendering, Dynamic Counts, Category Filter & 3D Card Tilt */
+      const filterBar = document.getElementById('filterBar');
+      const galleryGrid = document.getElementById('galleryGrid');
+      const activeCountPill = document.getElementById('activeCountPill');
+      let visibleIndices = GALLERY_ITEMS.map((_, i) => i);
+
+      const categoryCounts = {};
+      CATEGORIES.forEach((c) => { categoryCounts[c] = 0; });
+      GALLERY_ITEMS.forEach((item) => {
+        categoryCounts['All'] += 1;
+        if (Object.prototype.hasOwnProperty.call(categoryCounts, item.cat)) {
+          categoryCounts[item.cat] += 1;
+        }
+      });
+
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn' + (cat === 'All' ? ' active' : '');
+        btn.dataset.category = cat;
+        btn.innerHTML = `<span>${cat}</span><span class="count">(${categoryCounts[cat]})</span>`;
+        btn.addEventListener('click', () => applyFilter(cat));
+        filterBar.appendChild(btn);
+      });
+
+      const cardElements = [];
+      GALLERY_ITEMS.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'gallery-card';
+        card.dataset.category = item.cat;
+        card.dataset.index = String(idx);
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Inspect ${item.title} (${item.cat})`);
+
+        const badgeText = item.badge ? `${item.cat} · ${item.badge}` : item.cat;
+        const numLabel = String(idx + 1).padStart(2, '0');
+
+        card.innerHTML = `
+          <div class="gallery-thumb-wrap">
+            <img class="gallery-thumb" src="images/${item.file}" alt="${item.title} — Unique Design Pune" loading="lazy" decoding="async" />
+            <div class="gallery-sheen"></div>
+            <span class="gallery-badge">${badgeText}</span>
+            <span class="gallery-zoom-chip" aria-hidden="true">&#10530;</span>
+          </div>
+          <div class="gallery-meta">
+            <div>
+              <h3 class="gallery-title">${item.title}</h3>
+              <p class="gallery-sub">${item.desc}</p>
+            </div>
+            <span class="gallery-index">${numLabel}</span>
+          </div>
+        `;
+
+        if (window.matchMedia('(pointer: fine)').matches) {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            const tiltX = ((y - 50) / 50) * -3.5;
+            const tiltY = ((x - 50) / 50) * 3.5;
+            card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+            card.style.setProperty('--my', `${y.toFixed(1)}%`);
+            card.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-6px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        }
+
+        card.addEventListener('click', () => openLightboxByItemIndex(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightboxByItemIndex(idx);
+          }
+        });
+
+        galleryGrid.appendChild(card);
+        cardElements.push(card);
+      });
+
+      function applyFilter(cat) {
+        Array.from(filterBar.querySelectorAll('.filter-btn')).forEach((b) => {
+          b.classList.toggle('active', b.dataset.category === cat);
+        });
+
+        visibleIndices = [];
+        let delayStep = 0;
+
+        cardElements.forEach((card, idx) => {
+          const match = cat === 'All' || card.dataset.category === cat;
+          card.classList.remove('is-filtering-in');
+          if (match) {
+            card.classList.remove('is-hidden');
+            visibleIndices.push(idx);
+            void card.offsetWidth;
+            card.style.animationDelay = `${Math.min(delayStep * 28, 340)}ms`;
+            card.classList.add('is-filtering-in');
+            delayStep += 1;
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+
+        if (activeCountPill) {
+          activeCountPill.textContent = `Showing ${visibleIndices.length} of ${GALLERY_ITEMS.length} Unique Views`;
+        }
+      }
+
+      /* 7. Architectural Lightbox */
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+      let currentVisiblePos = 0;
+
+      function renderLightboxAtPos(pos) {
+        if (!visibleIndices.length) return;
+        currentVisiblePos = ((pos % visibleIndices.length) + visibleIndices.length) % visibleIndices.length;
+        const item = GALLERY_ITEMS[visibleIndices[currentVisiblePos]];
+        if (!item) return;
+        lightboxImg.src = `images/${item.file}`;
+        lightboxImg.alt = `${item.title} — Unique Design Pune`;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = `${item.cat} · ${item.desc}`;
+        lightboxCounter.textContent = `${String(currentVisiblePos + 1).padStart(2, '0')} / ${String(visibleIndices.length).padStart(2, '0')}`;
+      }
+
+      function openLightboxByItemIndex(itemIdx) {
+        const pos = visibleIndices.indexOf(itemIdx);
+        renderLightboxAtPos(pos >= 0 ? pos : 0);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderLightboxAtPos(currentVisiblePos - 1));
+      if (lightboxNext) lightboxNext.addEventListener('click', () => renderLightboxAtPos(currentVisiblePos + 1));
+
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('open')) {
+          setDrawerOpen(false);
+        }
+        if (!lightbox || !lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') renderLightboxAtPos(currentVisiblePos - 1);
+        else if (e.key === 'ArrowRight') renderLightboxAtPos(currentVisiblePos + 1);
+      });
+
+      let touchStartX = 0;
+      if (lightbox) {
+        lightbox.addEventListener('touchstart', (e) => {
+          if (e.changedTouches && e.changedTouches[0]) {
+            touchStartX = e.changedTouches[0].clientX;
+          }
+        }, { passive: true });
+        lightbox.addEventListener('touchend', (e) => {
+          if (!lightbox.classList.contains('open') || !e.changedTouches || !e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 48) {
+            renderLightboxAtPos(currentVisiblePos + (dx < 0 ? 1 : -1));
+          }
+        }, { passive: true });
+      }
+
+      /* 8. Scroll Reveal Observer + Failsafe */
+      const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+      function revealInOrAboveViewport() {
+        const triggerY = window.innerHeight * 0.96;
+        revealEls.forEach((el) => {
+          if (!el.classList.contains('revealed')) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= triggerY) {
+              el.classList.add('revealed');
+            }
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        revealEls.forEach((el) => io.observe(el));
+        window.addEventListener('scroll', revealInOrAboveViewport, { passive: true });
+        window.addEventListener('resize', revealInOrAboveViewport, { passive: true });
+        revealInOrAboveViewport();
+      } else {
+        revealEls.forEach((el) => el.classList.add('revealed'));
+      }
+
+      /* 9. Copy-to-Clipboard & Contact Inquiry Handlers */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.dataset.copy || '';
+          try {
+            await navigator.clipboard.writeText(val);
+            const orig = btn.textContent;
+            btn.textContent = 'Copied';
+            showToast(`Copied to clipboard: ${val}`);
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          } catch {
+            showToast(val);
+          }
+        });
+      });
+
+      function buildInquiryText() {
+        const name = (document.getElementById('inqName').value || '').trim();
+        const phone = (document.getElementById('inqPhone').value || '').trim();
+        const scope = document.getElementById('inqScope').value || '';
+        const area = document.getElementById('inqArea').value || '';
+        const notes = (document.getElementById('inqNotes').value || '').trim();
+        return `Hello Unique Design (Pune),\n\nName: ${name || 'Not specified'}\nPhone: ${phone || 'Not provided'}\nService: ${scope}\nLocation: ${area}\nDetails: ${notes || 'Looking forward to discussing an interior design project.'}`;
+      }
+
+      const inquiryForm = document.getElementById('inquiryForm');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const targetNum = (document.getElementById('inqTargetNum').value || '919422521525').replace(/\D/g, '');
+          const msg = encodeURIComponent(buildInquiryText());
+          window.open(`https://wa.me/${targetNum}?text=${msg}`, '_blank', 'noopener,noreferrer');
+          showToast('Opening WhatsApp chat with Unique Design');
+        });
+      }
+
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener('click', async () => {
+          const brief = buildInquiryText();
+          try {
+            await navigator.clipboard.writeText(brief);
+            showToast('Inquiry brief copied — share on call or WhatsApp');
+          } catch {
+            showToast('Ready to copy from form');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
